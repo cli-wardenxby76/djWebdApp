@@ -9,7 +9,7 @@ class FA12EthereumNormalizer(Normalizer):
         account, _ = Account.objects.get_or_create(
             address=call.args['account'],
         )
-        call = FA12EthereumMint.objects.update_or_create(
+        call, _ = FA12EthereumMint.objects.update_or_create(
             ethereumtransaction_ptr_id=call.id,
             defaults=dict(
                 target_contract=contract,

@@ -4,7 +4,7 @@ from djwebdapp_ethereum.models import EthereumCall, EthereumContract
 
 
 class FA12Ethereum(EthereumContract):
-    contract_file_name = 'FA12'
+    contract_name = 'FA12'
     normalizer_class = 'FA12EthereumNormalizer'
     token_name = models.CharField(max_length=200)
     token_symbol = models.CharField(max_length=10)
@@ -49,4 +49,4 @@ class FA12EthereumBalance(models.Model):
         )
 
     def __str__(self):
-        return f'{self.address} balance: {self.balance}'
+        return f'{self.account} balance: {self.balance}'
